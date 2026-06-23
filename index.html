@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Inline CSS – Share Task</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:0; background:#f5f5f5; font-family:'Lato',sans-serif; font-size:14pt; color:#333333; line-height:1.65; }
+
+label.opt {
+  display:block; font-family:'Lato',sans-serif; font-size:14pt;
+  padding:13px 18px; border:2px solid #d0d0d0; border-radius:6px;
+  background:#ffffff; color:#333333; cursor:pointer; margin-bottom:10px;
+  line-height:1.4; user-select:none; -webkit-user-select:none;
+}
+label.opt:hover { background:#e3f2fd; border-color:#007BA6; }
+input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+
+#q1_a:checked ~ .opts label.opt,
+#q1_b:checked ~ .opts label.opt,
+#q1_c:checked ~ .opts label.opt,
+#q1_d:checked ~ .opts label.opt { pointer-events:none; cursor:default; }
+
+/* correct = c */
+#q1_c:checked ~ .opts label[for="q1_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_c:checked ~ .opts .fb-ok  { display:block; }
+
+#q1_a:checked ~ .opts label[for="q1_a"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_a:checked ~ .opts label[for="q1_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_a:checked ~ .opts .fb-a   { display:block; }
+
+#q1_b:checked ~ .opts label[for="q1_b"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_b:checked ~ .opts label[for="q1_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_b:checked ~ .opts .fb-b   { display:block; }
+
+#q1_d:checked ~ .opts label[for="q1_d"] { background:#ffebee; border-color:#C62828; color:#7f0000; }
+#q1_d:checked ~ .opts label[for="q1_c"] { background:#e8f5e9; border-color:#388e3c; color:#1b5e20; font-weight:700; }
+#q1_d:checked ~ .opts .fb-d   { display:block; }
+
+.fb { display:none; font-family:'Lato',sans-serif; font-size:14pt; line-height:1.65; padding:14px 18px; border-radius:6px; margin-top:14px; }
+.fb-ok  { background:#e8f5e9; color:#1b5e20; border:1px solid #81c784; }
+.fb-bad { background:#ffebee; color:#7f0000; border:1px solid #ef9a9a; }
+</style>
+</head>
+<body>
+<div style="max-width:820px;margin:0 auto;padding:0 0 60px;">
+
+  <!-- HEADER BANNER -->
+  <div style="background:#007BA6;padding:28px 36px 24px;">
+    <div style="font-family:'Lato',sans-serif;font-size:20pt;font-weight:700;color:#ffffff;margin:0 0 4px;">HTML Inline CSS &mdash; Share Task</div>
+    <div style="font-family:'Lato',sans-serif;font-size:13pt;color:rgba(255,255,255,0.88);">Year 7 Computer Science</div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; ~5 minutes</span>
+      <span style="background:rgba(255,255,255,0.2);color:#fff;font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;padding:4px 14px;border-radius:20px;">&#9679; 1 question</span>
+    </div>
+  </div>
+
+  <div style="padding:32px 36px 0;">
+
+    <!-- TASK INSTRUCTION -->
+    <div style="border-left:4px solid #007BA6;background:#e3f2fd;padding:14px 18px;border-radius:0 6px 6px 0;margin-bottom:28px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;color:#007BA6;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:5px;">&#128065; Your task</div>
+      <p style="font-family:'Lato',sans-serif;font-size:14pt;color:#0d47a1;line-height:1.6;margin:0;">A student has written some HTML with inline CSS to style a paragraph. The code contains <strong>three errors</strong>. Study the code carefully, identify all three mistakes, then select the answer below that correctly lists them all.</p>
+    </div>
+
+    <!-- CODE BLOCK -->
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:18px 22px;margin-bottom:24px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:12px;">&#128196; Student's code</div>
+      <div style="background:#1e1e2e;border-radius:6px;padding:20px 26px;overflow-x:auto;">
+        <code style="font-family:'Courier New',Courier,monospace;font-size:14pt;line-height:2.1;color:#cdd6f4;white-space:pre;display:block;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#f38ba8;text-decoration:underline wavy #ff6b6b;">css</span>=<span style="color:#a6e3a1;">"background-color</span> <span style="color:#ff6b6b;font-weight:700;text-decoration:underline wavy #ff6b6b;">yellow</span><span style="color:#a6e3a1;">;</span> <span style="color:#a6e3a1;">color</span><span style="color:#f38ba8;font-weight:700;">:</span> <span style="color:#a6e3a1;">white</span><span style="color:#a6e3a1;font-weight:700;text-decoration:underline wavy #ff6b6b;">.</span>"<span style="color:#89b4fa;">&gt;</span>
+  Hello World
+<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+      </div>
+      <div style="margin-top:14px;font-family:'Lato',sans-serif;font-size:12pt;color:#555;line-height:1.6;">
+        <strong style="color:#007BA6;">Tip:</strong> Think about the inline CSS rules you learned in the pre-learning task. Check: the attribute name, how properties and values are separated, and how rules end.
+      </div>
+    </div>
+
+    <!-- WHAT IT SHOULD DO -->
+    <div style="background:#ffffff;border:1px solid #d0d0d0;border-radius:6px;padding:16px 22px;margin-bottom:28px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#127919; What this code is trying to do</div>
+      <p style="font-family:'Lato',sans-serif;font-size:13pt;color:#333;margin:0 0 10px;">The student wants the paragraph to show <strong>white text on a yellow background</strong>. If the code were correct it would look like this:</p>
+      <div style="padding:14px 20px;border-radius:6px;font-family:'Lato',sans-serif;font-size:15pt;font-weight:700;" style="background-color:yellow;color:white;">
+        <span style="background-color:yellow;color:white;padding:6px 14px;border-radius:4px;display:inline-block;">Hello World</span>
+      </div>
+      <div style="margin-top:8px;font-family:'Courier New',monospace;font-size:12pt;color:#555;">Correct code: <span style="color:#007BA6;">&lt;p style="background-color: yellow; color: white;"&gt;Hello World&lt;/p&gt;</span></div>
+    </div>
+
+    <!-- QUESTION -->
+    <div style="background:#fafafa;border:1px solid #d0d0d0;border-radius:6px;padding:20px 24px;">
+      <div style="font-family:'Lato',sans-serif;font-size:11pt;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#007BA6;margin-bottom:10px;">&#10003; Select your answer</div>
+      <div style="font-family:'Lato',sans-serif;font-size:15pt;font-weight:700;color:#333333;margin-bottom:18px;line-height:1.4;">Which answer correctly identifies <strong>all three errors</strong> in the student's code?</div>
+
+      <input type="radio" id="q1_a" name="q1">
+      <input type="radio" id="q1_b" name="q1">
+      <input type="radio" id="q1_c" name="q1">
+      <input type="radio" id="q1_d" name="q1">
+
+      <div class="opts">
+        <label for="q1_a" class="opt">
+          <strong>A.</strong> The attribute should be <code style="font-family:'Courier New',monospace;">style</code> not <code style="font-family:'Courier New',monospace;">css</code> &mdash; a comma is missing between the two rules &mdash; the paragraph tag is not closed
+        </label>
+        <label for="q1_b" class="opt">
+          <strong>B.</strong> The attribute should be <code style="font-family:'Courier New',monospace;">style</code> not <code style="font-family:'Courier New',monospace;">css</code> &mdash; both properties are missing their values &mdash; a full stop should be replaced with a semicolon
+        </label>
+        <label for="q1_c" class="opt">
+          <strong>C.</strong> The attribute should be <code style="font-family:'Courier New',monospace;">style</code> not <code style="font-family:'Courier New',monospace;">css</code> &mdash; a colon is missing between <code style="font-family:'Courier New',monospace;">background-color</code> and <code style="font-family:'Courier New',monospace;">yellow</code> &mdash; the full stop at the end should be a semicolon
+        </label>
+        <label for="q1_d" class="opt">
+          <strong>D.</strong> <code style="font-family:'Courier New',monospace;">background-color</code> is not a valid CSS property &mdash; a colon is missing after <code style="font-family:'Courier New',monospace;">yellow</code> &mdash; the full stop at the end should be a semicolon
+        </label>
+
+        <!-- Feedback -->
+        <div class="fb fb-ok">
+          &#10003; <strong>Correct — well spotted!</strong> There are exactly three errors:
+          <ol style="margin:10px 0 0 0;padding-left:1.4em;line-height:2;">
+            <li>The attribute is written as <code style="font-family:'Courier New',monospace;">css=</code> — it should be <code style="font-family:'Courier New',monospace;">style=</code></li>
+            <li>There is no colon between <code style="font-family:'Courier New',monospace;">background-color</code> and <code style="font-family:'Courier New',monospace;">yellow</code> — CSS always uses <strong>property: value</strong></li>
+            <li>The rule ends with a full stop <code style="font-family:'Courier New',monospace;">.</code> instead of a semicolon <code style="font-family:'Courier New',monospace;">;</code></li>
+          </ol>
+          <div style="margin-top:12px;background:#1e1e2e;border-radius:6px;padding:12px 18px;">
+            <div style="font-family:'Lato',sans-serif;font-size:11pt;color:#6c7086;margin-bottom:4px;">The corrected code:</div>
+            <code style="font-family:'Courier New',Courier,monospace;font-size:12pt;color:#cdd6f4;"><span style="color:#89b4fa;">&lt;p</span> <span style="color:#a6e3a1;">style</span>=<span style="color:#f38ba8;">"background-color: yellow; color: white;"</span><span style="color:#89b4fa;">&gt;</span>Hello World<span style="color:#89b4fa;">&lt;/p&gt;</span></code>
+          </div>
+        </div>
+
+        <div class="fb fb-bad fb-a">
+          &#10007; <strong>Not quite.</strong> You correctly spotted that the attribute should be <code style="font-family:'Courier New',monospace;">style</code> not <code style="font-family:'Courier New',monospace;">css</code> — but the other two errors are different. The paragraph tag <em>is</em> closed correctly with <code style="font-family:'Courier New',monospace;">&lt;/p&gt;</code>. Look more carefully at how CSS properties and values are separated, and how each rule should end.
+        </div>
+
+        <div class="fb fb-bad fb-b">
+          &#10007; <strong>Not quite.</strong> You correctly spotted that <code style="font-family:'Courier New',monospace;">css=</code> should be <code style="font-family:'Courier New',monospace;">style=</code>, and the full stop error — but the properties <em>do</em> have values. The issue is the <em>punctuation</em> between <code style="font-family:'Courier New',monospace;">background-color</code> and <code style="font-family:'Courier New',monospace;">yellow</code>. What should go between a property and its value in CSS?
+        </div>
+
+        <div class="fb fb-bad fb-d">
+          &#10007; <strong>Not quite.</strong> <code style="font-family:'Courier New',monospace;">background-color</code> <em>is</em> a valid CSS property — it sets the background colour of an element. Look again at the attribute name used (<code style="font-family:'Courier New',monospace;">css=</code>) and the punctuation between <code style="font-family:'Courier New',monospace;">background-color</code> and <code style="font-family:'Courier New',monospace;">yellow</code>.
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /padding -->
+</div><!-- /max-width -->
+</body>
+</html>
